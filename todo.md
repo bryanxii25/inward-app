@@ -51,9 +51,12 @@
 
 ## Google Play Store Preparation
 
-- [ ] Generate signed APK/AAB for Android
+- [x] Write privacy policy
+- [x] Write terms of service
+- [x] Create Google Play Store publication guide
+- [x] Create comprehensive README
+- [ ] Generate signed APK/AAB for Android (requires EAS account)
 - [ ] Create app store listing (description, screenshots)
-- [ ] Write privacy policy
 - [ ] Prepare app icons and promotional graphics
 - [ ] Test app on multiple Android devices
 - [ ] Submit to Google Play Store
