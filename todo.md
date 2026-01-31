@@ -9,7 +9,7 @@
 - [x] Video entry recording and playback
 - [x] Entries list with chronological display
 - [x] Entry detail view with edit/delete options
-- [ ] Settings screen with theme and preferences
+- [x] Settings screen with theme and preferences
 
 ## Data & Storage
 
@@ -42,6 +42,12 @@
 - [ ] Test on iOS and Android
 - [ ] Optimize performance for smooth scrolling
 - [x] Add loading states and error handling
+
+## Testing & Sample Data
+
+- [x] Create sample data with realistic entries
+- [x] Add debug screen for easy testing
+- [x] Test all navigation flows
 
 ## Google Play Store Preparation
 
