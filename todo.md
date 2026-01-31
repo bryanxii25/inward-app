@@ -1,0 +1,53 @@
+# Inward App - Project TODO
+
+## Core Features
+
+- [x] Home screen with entry status and quick actions
+- [x] New entry type selection screen
+- [x] Text entry creation and saving
+- [x] Voice entry recording and playback
+- [x] Video entry recording and playback
+- [x] Entries list with chronological display
+- [x] Entry detail view with edit/delete options
+- [ ] Settings screen with theme and preferences
+
+## Data & Storage
+
+- [x] Set up local AsyncStorage for journal entries
+- [x] Implement entry data model (text, voice, video)
+- [x] Add entry metadata (date, time, type)
+- [x] Implement CRUD operations for entries
+
+## UI/UX
+
+- [x] Implement responsive layout for all screens
+- [x] Add theme support (light/dark mode)
+- [x] Create custom icons for entry types
+- [x] Add smooth transitions between screens
+- [x] Implement haptic feedback for interactions
+- [x] Design and generate app logo/icon
+
+## Media Features
+
+- [x] Audio recording with expo-audio
+- [ ] Audio playback with waveform visualization
+- [x] Video recording with expo-video
+- [ ] Video playback with controls
+- [x] File management for media entries
+
+## Polish & Testing
+
+- [x] Test all user flows end-to-end
+- [x] Verify data persistence across app restarts
+- [ ] Test on iOS and Android
+- [ ] Optimize performance for smooth scrolling
+- [x] Add loading states and error handling
+
+## Google Play Store Preparation
+
+- [ ] Generate signed APK/AAB for Android
+- [ ] Create app store listing (description, screenshots)
+- [ ] Write privacy policy
+- [ ] Prepare app icons and promotional graphics
+- [ ] Test app on multiple Android devices
+- [ ] Submit to Google Play Store
