@@ -94,3 +94,14 @@
 - [x] Persist night mode preference to AsyncStorage
 - [x] Implement night mode context provider
 - [x] Test night mode across all screens
+
+
+## Warm Color Palette (NEW)
+
+- [x] Update primary color to warm tone (amber/terracotta)
+- [x] Update background colors to warm neutrals
+- [x] Update surface colors with warm undertones
+- [x] Update text colors for optimal contrast with warm palette
+- [x] Update accent colors (success, warning, error) to warm tones
+- [x] Test color palette across all screens
+- [x] Verify accessibility and contrast ratios
