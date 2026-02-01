@@ -20,6 +20,7 @@ import { trpc, createTRPCClient } from "@/lib/trpc";
 import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-runtime";
 import { EntryProvider } from "@/lib/entry-context";
 import { NightModeProvider } from "@/lib/night-mode-context";
+import { NightModeWrapper } from "@/lib/night-mode-wrapper";
 
 const DEFAULT_WEB_INSETS: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 const DEFAULT_WEB_FRAME: Rect = { x: 0, y: 0, width: 0, height: 0 };
@@ -86,7 +87,8 @@ export default function RootLayout() {
         <EntryProvider>
           <trpc.Provider client={trpcClient} queryClient={queryClient}>
             <QueryClientProvider client={queryClient}>
-            {/* Default to hiding native headers so raw route segments don't appear (e.g. "(tabs)", "products/[id]"). */}
+              <NightModeWrapper>
+              {/* Default to hiding native headers so raw route segments don't appear (e.g. "(tabs)", "products/[id]"). */}
             {/* If a screen needs the native header, explicitly enable it and set a human title via Stack.Screen options. */}
             {/* in order for ios apps tab switching to work properly, use presentation: "fullScreenModal" for login page, whenever you decide to use presentation: "modal*/}
             <Stack screenOptions={{ headerShown: false }}>
@@ -99,8 +101,9 @@ export default function RootLayout() {
               <Stack.Screen name="entry/[id]" options={{ title: "Entry Details", headerShown: true }} />
             </Stack>
             <StatusBar style="auto" />
-          </QueryClientProvider>
-        </trpc.Provider>
+              </NightModeWrapper>
+            </QueryClientProvider>
+          </trpc.Provider>
         </EntryProvider>
       </NightModeProvider>
     </GestureHandlerRootView>

@@ -3,7 +3,6 @@ import { Appearance, View, useColorScheme as useSystemColorScheme } from "react-
 import { colorScheme as nativewindColorScheme, vars } from "nativewind";
 
 import { SchemeColors, type ColorScheme } from "@/constants/theme";
-import { useNightMode } from "./night-mode-context";
 
 type ThemeContextValue = {
   colorScheme: ColorScheme;
@@ -15,7 +14,6 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useSystemColorScheme() ?? "light";
   const [colorScheme, setColorSchemeState] = useState<ColorScheme>(systemScheme);
-  const { isNightMode } = useNightMode();
 
   const applyScheme = useCallback((scheme: ColorScheme) => {
     nativewindColorScheme.set(scheme);
@@ -37,27 +35,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [applyScheme]);
 
   useEffect(() => {
-    // Apply night mode by forcing dark scheme when night mode is enabled
-    const scheme = isNightMode ? "dark" : colorScheme;
-    applyScheme(scheme);
-  }, [applyScheme, colorScheme, isNightMode]);
+    applyScheme(colorScheme);
+  }, [applyScheme, colorScheme]);
 
   const themeVariables = useMemo(
-    () => {
-      const scheme = isNightMode ? "dark" : colorScheme;
-      return vars({
-        "color-primary": SchemeColors[scheme].primary,
-        "color-background": SchemeColors[scheme].background,
-        "color-surface": SchemeColors[scheme].surface,
-        "color-foreground": SchemeColors[scheme].foreground,
-        "color-muted": SchemeColors[scheme].muted,
-        "color-border": SchemeColors[scheme].border,
-        "color-success": SchemeColors[scheme].success,
-        "color-warning": SchemeColors[scheme].warning,
-        "color-error": SchemeColors[scheme].error,
-      });
-    },
-    [colorScheme, isNightMode],
+    () =>
+      vars({
+        "color-primary": SchemeColors[colorScheme].primary,
+        "color-background": SchemeColors[colorScheme].background,
+        "color-surface": SchemeColors[colorScheme].surface,
+        "color-foreground": SchemeColors[colorScheme].foreground,
+        "color-muted": SchemeColors[colorScheme].muted,
+        "color-border": SchemeColors[colorScheme].border,
+        "color-success": SchemeColors[colorScheme].success,
+        "color-warning": SchemeColors[colorScheme].warning,
+        "color-error": SchemeColors[colorScheme].error,
+      }),
+    [colorScheme],
   );
 
   const value = useMemo(
@@ -67,7 +61,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }),
     [colorScheme, setColorScheme],
   );
-
 
   return (
     <ThemeContext.Provider value={value}>
