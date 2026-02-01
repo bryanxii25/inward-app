@@ -1,10 +1,11 @@
 import { ScrollView, Text, View, TextInput, Pressable, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
-import { useEntries } from "@/lib/entry-context";
+import { useEntries, type MoodType } from "@/lib/entry-context";
 import { useColors } from "@/hooks/use-colors";
 import { useState } from "react";
 import * as Haptics from "expo-haptics";
+import { MoodSelector } from "@/components/mood-selector";
 
 export default function TextEntryScreen() {
   const router = useRouter();
@@ -12,6 +13,7 @@ export default function TextEntryScreen() {
   const colors = useColors();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [mood, setMood] = useState<MoodType | undefined>();
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
@@ -28,6 +30,7 @@ export default function TextEntryScreen() {
         type: "text",
         title: title.trim() || undefined,
         content: content.trim(),
+        mood,
       });
 
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -86,6 +89,9 @@ export default function TextEntryScreen() {
                 maxLength={100}
               />
             </View>
+
+            {/* Mood Selector */}
+            <MoodSelector selectedMood={mood} onMoodChange={setMood} />
 
             {/* Content Input */}
             <View className="gap-2 flex-1">

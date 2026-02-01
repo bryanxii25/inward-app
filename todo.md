@@ -115,3 +115,27 @@
 - [x] Generate Android adaptive icon with new branding
 - [ ] Update app.config.ts with new logo URL
 - [ ] Test icon appearance across all platforms
+
+
+## Handwriting-Style Fonts (NEW)
+
+- [x] Download and integrate handwriting fonts (Caveat, Indie Flower, or similar)
+- [x] Apply handwriting font to entry content display
+- [ ] Create font selection option in settings
+- [ ] Test font rendering across all platforms
+
+## Entry Mood Tracking (NEW)
+
+- [x] Create mood selection UI with warm emoji indicators
+- [x] Add mood field to entry data model
+- [ ] Implement mood history visualization
+- [ ] Add mood filtering to entries list
+- [ ] Create mood statistics dashboard
+
+## Shareable Entry Quotes (NEW)
+
+- [x] Create quote extraction from entry content
+- [x] Design warm-toned quote card template
+- [x] Implement share functionality with system share sheet
+- [ ] Add quote formatting and styling options
+- [ ] Test sharing across social media platforms

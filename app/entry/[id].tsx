@@ -5,14 +5,40 @@ import { useEntries } from "@/lib/entry-context";
 import { useColors } from "@/hooks/use-colors";
 import { formatDate, formatTime } from "@/lib/date-utils";
 import * as Haptics from "expo-haptics";
+import { extractQuotes, getRandomQuote } from "@/lib/quote-extractor";
+import { QuoteCard } from "@/components/quote-card";
+import { useState, useMemo } from "react";
+
+const MOOD_EMOJIS: Record<string, string> = {
+  happy: "😊",
+  calm: "😌",
+  thoughtful: "🤔",
+  grateful: "🙏",
+  inspired: "✨",
+  reflective: "💭",
+  peaceful: "☮️",
+};
 
 export default function EntryDetailScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { getEntry, deleteEntry } = useEntries();
   const colors = useColors();
+  const [selectedQuote, setSelectedQuote] = useState<string | null>(null);
 
   const entry = id ? getEntry(id) : null;
+
+  // Extract quotes from entry content
+  const quotes = useMemo(() => {
+    if (!entry?.content) return [];
+    return extractQuotes(entry.content, 3);
+  }, [entry?.content]);
+
+  // Get a random quote to display
+  const displayQuote = useMemo(() => {
+    if (selectedQuote) return selectedQuote;
+    return quotes.length > 0 ? getRandomQuote(quotes) : null;
+  }, [quotes, selectedQuote]);
 
   if (!entry) {
     return (
@@ -124,6 +150,15 @@ export default function EntryDetailScreen() {
               </View>
             )}
 
+            {/* Mood */}
+            {entry.mood && (
+              <View className="flex-row items-center gap-2 py-2">
+                <Text className="text-xs text-muted uppercase tracking-wider">Mood</Text>
+                <Text className="text-lg">{MOOD_EMOJIS[entry.mood]}</Text>
+                <Text className="text-sm font-medium text-foreground capitalize">{entry.mood}</Text>
+              </View>
+            )}
+
             {/* Metadata */}
             <View className="pt-4 border-t border-border gap-2">
               <View className="flex-row justify-between items-center">
@@ -142,6 +177,26 @@ export default function EntryDetailScreen() {
               )}
             </View>
           </View>
+
+          {/* Shareable Quote */}
+          {displayQuote && (
+            <View className="gap-3">
+              <Text className="text-sm font-semibold text-muted uppercase tracking-wider">
+                Share a Quote
+              </Text>
+              <QuoteCard
+                quote={displayQuote}
+                author={entry.title}
+                onShare={() => {
+                  // Show next quote if available
+                  const nextQuote = quotes.find((q) => q !== displayQuote);
+                  if (nextQuote) {
+                    setSelectedQuote(nextQuote);
+                  }
+                }}
+              />
+            </View>
+          )}
 
           {/* Action Buttons */}
           <View className="gap-3 mt-auto">

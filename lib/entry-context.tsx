@@ -3,6 +3,8 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 
 export type EntryType = "text" | "voice" | "video";
 
+export type MoodType = 'happy' | 'calm' | 'thoughtful' | 'grateful' | 'inspired' | 'reflective' | 'peaceful';
+
 export interface JournalEntry {
   id: string;
   type: EntryType;
@@ -10,6 +12,7 @@ export interface JournalEntry {
   content?: string; // For text entries
   mediaUri?: string; // For voice/video entries
   mediaType?: "audio" | "video"; // Specifies the media type
+  mood?: MoodType; // User's mood when creating the entry
   createdAt: number; // Timestamp in milliseconds
   updatedAt: number;
 }
