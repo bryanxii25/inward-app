@@ -6,6 +6,8 @@ import { formatDate, isToday } from "@/lib/date-utils";
 import { useColors } from "@/hooks/use-colors";
 import * as Haptics from "expo-haptics";
 import { Link } from "expo-router";
+import { StreakCard } from "@/components/streak-card";
+import { calculateStreak } from "@/lib/streak-calculator";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -14,6 +16,7 @@ export default function HomeScreen() {
 
   const todayEntry = getTodayEntry();
   const weekEntries = getEntriesForWeek();
+  const streakInfo = calculateStreak(entries);
   const today = new Date();
 
   const handleNewEntry = () => {
@@ -80,6 +83,9 @@ export default function HomeScreen() {
               </View>
             )}
           </View>
+
+          {/* Streak Card */}
+          <StreakCard streakInfo={streakInfo} />
 
           {/* Weekly Stats */}
           <View className="w-full bg-surface rounded-2xl p-6 border border-border">

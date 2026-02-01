@@ -139,3 +139,20 @@
 - [x] Implement share functionality with system share sheet
 - [ ] Add quote formatting and styling options
 - [ ] Test sharing across social media platforms
+
+
+## Streak Tracker (NEW)
+
+- [x] Create streak calculation utility
+- [x] Add streak display to home screen
+- [x] Implement streak badges and celebrations
+- [ ] Add streak statistics to timeline
+- [ ] Create streak reset logic
+
+## Search Functionality (NEW)
+
+- [x] Create search screen with input field
+- [x] Implement full-text search across entries
+- [x] Add search filters (date range, entry type, mood)
+- [x] Display search results with highlighting
+- [ ] Add search history
