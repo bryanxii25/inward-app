@@ -5,12 +5,14 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useState, useEffect } from "react";
 import * as Haptics from "expo-haptics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useNightMode } from "@/lib/night-mode-context";
 
 export default function SettingsScreen() {
   const colors = useColors();
   const colorScheme = useColorScheme();
   const [theme, setTheme] = useState<"light" | "dark" | "auto">(colorScheme || "auto");
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const { isNightMode, setNightMode } = useNightMode();
 
   useEffect(() => {
     loadSettings();
@@ -54,6 +56,15 @@ export default function SettingsScreen() {
     saveSettings({ notificationsEnabled: value });
   };
 
+  const handleNightModeToggle = async (value: boolean) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    try {
+      await setNightMode(value);
+    } catch (error) {
+      console.error("Failed to toggle night mode:", error);
+    }
+  };
+
   const SettingRow = ({
     label,
     description,
@@ -94,7 +105,21 @@ export default function SettingsScreen() {
               Appearance
             </Text>
             <View className="bg-surface rounded-2xl p-6 border border-border gap-4">
-              <View className="gap-3">
+              {/* Night Mode Toggle */}
+              <View className="flex-row items-center justify-between pb-4 border-b border-border">
+                <View className="flex-1 gap-1">
+                  <Text className="text-base font-semibold text-foreground">Night Mode</Text>
+                  <Text className="text-sm text-muted">Reduce eye strain in low-light environments</Text>
+                </View>
+                <Switch
+                  value={isNightMode}
+                  onValueChange={handleNightModeToggle}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={isNightMode ? colors.primary : colors.muted}
+                />
+              </View>
+
+              <View className="gap-3 pt-4">
                 <Text className="text-sm font-semibold text-foreground">Theme</Text>
                 <View className="gap-2">
                   <Pressable

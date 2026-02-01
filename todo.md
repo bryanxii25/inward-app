@@ -85,3 +85,12 @@
 - [x] Add sorting and filtering options
 - [x] Implement calendar navigation (previous/next month)
 - [x] Add entry count badges on calendar days
+
+
+## Night Mode (NEW)
+
+- [x] Add night mode color palette to theme
+- [x] Create night mode toggle in settings
+- [x] Persist night mode preference to AsyncStorage
+- [x] Implement night mode context provider
+- [x] Test night mode across all screens
