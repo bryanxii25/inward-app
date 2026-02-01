@@ -168,3 +168,4 @@
 - [x] Create privacy policy
 - [x] Create store listing metadata
 - [x] Create comprehensive publication guide
+- [x] Create privacy policy URL with deployment guide
