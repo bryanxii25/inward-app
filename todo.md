@@ -75,3 +75,13 @@
 - [x] Create prompt settings (enable/disable, timing preferences)
 - [ ] Add prompt history tracking
 - [ ] Add time customization for check-ins
+
+
+## Calendar & Timeline Features (NEW)
+
+- [x] Create monthly calendar view with entry indicators
+- [x] Implement day selection and entry preview
+- [x] Create all entries timeline with date/time stamps
+- [x] Add sorting and filtering options
+- [x] Implement calendar navigation (previous/next month)
+- [x] Add entry count badges on calendar days
