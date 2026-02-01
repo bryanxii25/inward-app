@@ -60,3 +60,18 @@
 - [ ] Prepare app icons and promotional graphics
 - [ ] Test app on multiple Android devices
 - [ ] Submit to Google Play Store
+
+
+## AI Journaling Prompts (NEW)
+
+- [x] Set up server API endpoint for AI prompt generation
+- [x] Create prompt generation service using built-in LLM
+- [x] Create daily prompt screen in app
+- [x] Add morning/evening check-in selection
+- [x] Implement depth filtering (light, medium, deep)
+- [x] Add category filtering
+- [x] Integrate push notifications for prompts
+- [x] Schedule two daily check-ins (morning and evening)
+- [x] Create prompt settings (enable/disable, timing preferences)
+- [ ] Add prompt history tracking
+- [ ] Add time customization for check-ins

@@ -43,10 +43,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="prompts"
+        options={{
+          title: "Prompts",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="sparkles" color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="settings"
         options={{
           title: "Settings",
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="gear" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="notification-settings"
+        options={{
+          title: "Notifications",
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="bell.fill" color={color} />,
         }}
       />
       <Tabs.Screen
