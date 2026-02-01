@@ -105,3 +105,13 @@
 - [x] Update accent colors (success, warning, error) to warm tones
 - [x] Test color palette across all screens
 - [x] Verify accessibility and contrast ratios
+
+
+## Updated App Icon (NEW)
+
+- [x] Generate new app icon reflecting warm color palette
+- [x] Create splash screen icon with warm tones
+- [x] Update favicon with new design
+- [x] Generate Android adaptive icon with new branding
+- [ ] Update app.config.ts with new logo URL
+- [ ] Test icon appearance across all platforms
